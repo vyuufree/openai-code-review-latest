@@ -11,6 +11,10 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import zihua.lee.sdk.domain.model.ChatCompletionRequest;
+import zihua.lee.sdk.domain.model.Model;
+
+import java.util.ArrayList;
 
 /**
  * \* User: 木辛桦
@@ -20,24 +24,9 @@ import java.nio.charset.StandardCharsets;
  * \* Description:
  * \
  */
-import com.alibaba.fastjson2.JSON;
-import zihua.lee.sdk.domain.model.ChatCompletionRequest;
-import zihua.lee.sdk.domain.model.ChatCompletionSyncResponse;
-import zihua.lee.sdk.domain.model.Model;
-import zihua.lee.sdk.types.utils.BearerTokenUtils;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
-import java.net.HttpURLConnection;
-import java.net.ProtocolException;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 
 public class OpenAiCodeReview {
-
 
     public static void main(String[] args) throws Exception {
         System.out.println("测试执行");
