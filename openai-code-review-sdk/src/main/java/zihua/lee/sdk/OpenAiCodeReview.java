@@ -91,9 +91,10 @@ public class OpenAiCodeReview {
         in.close();
         connection.disconnect();
 
-        ChatCompletionSyncResponse response = JSON.parseObject(content.toString(), ChatCompletionSyncResponse.class);
+        System.out.println("评审结果：" + content.toString());
 
-        System.out.println(response.getChoices().get(0).getMessage().getContent());
+        ChatCompletionSyncResponse response = JSON.parseObject(content.toString(), ChatCompletionSyncResponse.class);
         return response.getChoices().get(0).getMessage().getContent();
+
     }
 }
