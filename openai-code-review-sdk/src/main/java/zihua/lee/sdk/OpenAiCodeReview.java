@@ -120,7 +120,7 @@ public class OpenAiCodeReview {
     private static  String writeLog(String token,String log) throws Exception {
 
         Git git = Git.cloneRepository()
-                .setURI("")
+                .setURI("https://github.com/FloWersQi/openai-code-review-log")
                 .setDirectory(new File("repo"))
                 .setCredentialsProvider(new UsernamePasswordCredentialsProvider(token, ""))
                 .call();
