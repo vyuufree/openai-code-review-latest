@@ -2,7 +2,6 @@ package zihua.lee.sdk;
 
 import com.alibaba.fastjson2.JSON;
 import org.eclipse.jgit.api.Git;
-import org.eclipse.jgit.api.errors.GitAPIException;
 import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider;
 import zihua.lee.sdk.domain.model.ChatCompletionSyncResponse;
 import zihua.lee.sdk.types.utils.BearerTokenUtils;
@@ -18,7 +17,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Random;
-import java.util.logging.SimpleFormatter;
 
 /**
  * \* User: 木辛桦
@@ -144,7 +142,7 @@ public class OpenAiCodeReview {
         git.commit().setMessage("Add new file").call();
         git.push().setCredentialsProvider(new UsernamePasswordCredentialsProvider(token,""));
 
-        return "https://github.com/FloWersQi/openai-code-review-log/blog/master/"+dateFolderName+"/"+fileName;
+        return "https://github.com/FloWersQi/openai-code-review-log/blob/master/"+dateFolderName+"/"+fileName;
     }
 
     private static String generateRandomString(int length){
