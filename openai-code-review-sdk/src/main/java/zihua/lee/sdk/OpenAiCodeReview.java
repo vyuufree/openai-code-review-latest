@@ -4,6 +4,7 @@ import com.alibaba.fastjson2.JSON;
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider;
 import zihua.lee.sdk.domain.model.ChatCompletionSyncResponse;
+import zihua.lee.sdk.domain.model.Message;
 import zihua.lee.sdk.types.utils.BearerTokenUtils;
 
 import java.io.*;
@@ -12,11 +13,13 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import zihua.lee.sdk.domain.model.ChatCompletionRequest;
 import zihua.lee.sdk.domain.model.Model;
+import zihua.lee.sdk.types.utils.WXAccessTokenUtils;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Random;
+import java.util.Scanner;
 
 /**
  * \* User: 木辛桦
@@ -64,6 +67,45 @@ public class OpenAiCodeReview {
         //写入评审日志
         String logUrl = writeLog(token, log);
         System.out.println("WriteLog：" + logUrl);
+
+        //微信公众号消息通知
+        pushMessage(logUrl);
+    }
+
+    private static void pushMessage(String logUrl){
+        String accessToken = WXAccessTokenUtils.getAccessToken();
+        System.out.println(accessToken);
+
+        Message message = new Message();
+        message.put("project","openai代码自动评审项目");
+        message.put("review","Feat:新加功能！");
+        message.setUrl(logUrl);
+
+        String url = String.format("https://api.weixin.qq.com/cgi-bin/message/template/send?access_token=%s", accessToken);
+        sendPostRequest(url, JSON.toJSONString(message));
+    }
+
+    private static void sendPostRequest(String urlString, String jsonBody) {
+        try {
+            URL url = new URL(urlString);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json; utf-8");
+            conn.setRequestProperty("Accept", "application/json");
+            conn.setDoOutput(true);
+
+            try (OutputStream os = conn.getOutputStream()) {
+                byte[] input = jsonBody.getBytes(StandardCharsets.UTF_8);
+                os.write(input, 0, input.length);
+            }
+
+            try (Scanner scanner = new Scanner(conn.getInputStream(), StandardCharsets.UTF_8.name())) {
+                String response = scanner.useDelimiter("\\A").next();
+                System.out.println(response);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     private static String codeReview(String diffCode) throws Exception {

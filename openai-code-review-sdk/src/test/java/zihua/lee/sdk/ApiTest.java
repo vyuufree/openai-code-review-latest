@@ -4,16 +4,18 @@ import com.alibaba.fastjson2.JSON;
 import org.junit.Test;
 import zihua.lee.sdk.domain.model.ChatCompletionSyncResponse;
 import zihua.lee.sdk.types.utils.BearerTokenUtils;
+import zihua.lee.sdk.types.utils.WXAccessTokenUtils;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.net.HttpCookie;
 import java.net.HttpURLConnection;
-import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
 
 /**
  * \* User: 木辛桦
@@ -79,5 +81,90 @@ public class ApiTest {
         ChatCompletionSyncResponse response = JSON.parseObject(content.toString(), ChatCompletionSyncResponse.class);
 
         System.out.println(response.getChoices().get(0).getMessage().getContent());
+    }
+
+    @Test
+    public void test_wx(){
+        String accessToken = WXAccessTokenUtils.getAccessToken();
+        System.out.println(accessToken);
+        Message message = new Message();
+        message.put("project","openai代码自动评审项目");
+        message.put("review","Feat:新加功能！");
+
+        String url = String.format("https://api.weixin.qq.com/cgi-bin/message/template/send?access_token=%s", accessToken);
+        sendPostRequest(url, JSON.toJSONString(message));
+
+    }
+
+    private static void sendPostRequest(String urlString, String jsonBody) {
+        try {
+            URL url = new URL(urlString);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json; utf-8");
+            conn.setRequestProperty("Accept", "application/json");
+            conn.setDoOutput(true);
+
+            try (OutputStream os = conn.getOutputStream()) {
+                byte[] input = jsonBody.getBytes(StandardCharsets.UTF_8);
+                os.write(input, 0, input.length);
+            }
+
+            try (Scanner scanner = new Scanner(conn.getInputStream(), StandardCharsets.UTF_8.name())) {
+                String response = scanner.useDelimiter("\\A").next();
+                System.out.println(response);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    public static class Message{
+        //发送的对象
+        private String touser = "ouOa96J9wDDbp8IGnJrSgLaW7NuQ";
+        //模板ID
+        private  String template_id = "gd7bj1MvEVMHhmp7jN6qgR5NGs9SWaKCjnXLlqVKSy0";
+        //模板信息的详情信息
+        private  String url;
+        private Map<String, Map<String,String>> data = new HashMap<>();
+
+        public void put(String key,String value){
+            data.put(key,new HashMap<String,String>(){
+                {put("value",value);}
+            });
+        }
+
+        public String gettouser() {
+            return touser;
+        }
+
+        public void settouserr(String toUser) {
+            this.touser = toUser;
+        }
+
+        public String getTemplate_id() {
+            return template_id;
+        }
+
+        public void setTemplate_id(String template_id) {
+            this.template_id = template_id;
+        }
+
+        public String getUrl() {
+            return url;
+        }
+
+        public void setUrl(String url) {
+            this.url = url;
+        }
+
+        public Map<String, Map<String, String>> getData() {
+            return data;
+        }
+
+        public void setData(Map<String, Map<String, String>> data) {
+            this.data = data;
+        }
     }
 }

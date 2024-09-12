@@ -13,10 +13,13 @@ import java.util.Map;
 
 public class Message {
 
-    private String touser = "or0Ab6ivwmypESVp_bYuk92T6SvU";
-    private String template_id = "GLlAM-Q4jdgsktdNd35hnEbHVam2mwsW2YWuxDhpQkU";
-    private String url = "https://weixin.qq.com";
-    private Map<String, Map<String, String>> data = new HashMap<>();
+    //发送的对象
+    private String touser = "ouOa96J9wDDbp8IGnJrSgLaW7NuQ";
+    //模板ID
+    private  String template_id = "gd7bj1MvEVMHhmp7jN6qgR5NGs9SWaKCjnXLlqVKSy0";
+    //模板信息的详情信息
+    private  String url;
+    private Map<String, Map<String,String>> data = new HashMap<>();
 
     public void put(String key, String value) {
         data.put(key, new HashMap<String, String>() {
