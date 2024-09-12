@@ -23,5 +23,6 @@ public class ApiTest {
     public void test(){
         System.out.println(Integer.parseInt("aaaa1234"));
         System.out.println("aaa111222");
+        System.out.println("6666");
     }
 }
