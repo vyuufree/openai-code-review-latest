@@ -62,7 +62,8 @@ public class OpenAiCodeReview {
         System.out.println("code review：" + log);
 
         //写入评审日志
-        writeLog(token,log);
+        String logUrl = writeLog(token, log);
+        System.out.println("WriteLog：" + logUrl);
     }
 
     private static String codeReview(String diffCode) throws Exception {
@@ -127,20 +128,22 @@ public class OpenAiCodeReview {
 
         String dateFolderName = new SimpleDateFormat("yyyy-MM-dd").format(new Date());
         File dateFolder = new File("repo/" + dateFolderName);
-
-        if(!dateFolder.exists()){
+        if (!dateFolder.exists()) {
             dateFolder.mkdirs();
         }
 
-        String fileName = generateRandomString(12)+".md";
-        File newFile = new File(dateFolder,fileName);
-        try(FileWriter writer = new FileWriter(newFile)){
+        String fileName = generateRandomString(12) + ".md";
+        File newFile = new File(dateFolder, fileName);
+        try (FileWriter writer = new FileWriter(newFile)) {
             writer.write(log);
         }
 
-        git.add().addFilepattern(dateFolderName+"/"+fileName).call();
-        git.commit().setMessage("Add new file").call();
-        git.push().setCredentialsProvider(new UsernamePasswordCredentialsProvider(token,""));
+        git.add().addFilepattern(dateFolderName + "/" + fileName).call();
+        git.commit().setMessage("Add new file via GitHub Actions").call();
+        git.push().setCredentialsProvider(new UsernamePasswordCredentialsProvider(token, "")).call();
+
+        System.out.println("Changes have been pushed to the repository.");
+
 
         return "https://github.com/FloWersQi/openai-code-review-log/blob/master/"+dateFolderName+"/"+fileName;
     }
