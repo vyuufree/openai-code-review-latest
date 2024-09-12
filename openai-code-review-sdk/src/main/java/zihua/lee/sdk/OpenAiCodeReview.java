@@ -80,6 +80,7 @@ public class OpenAiCodeReview {
         message.put("project","openai代码自动评审项目");
         message.put("review","Feat:新加功能！");
         message.setUrl(logUrl);
+        message.setTemplate_id("gd7bj1MvEVMHhmp7jN6qgR5NGs9SWaKCjnXLlqVKSy0");
 
         String url = String.format("https://api.weixin.qq.com/cgi-bin/message/template/send?access_token=%s", accessToken);
         sendPostRequest(url, JSON.toJSONString(message));
