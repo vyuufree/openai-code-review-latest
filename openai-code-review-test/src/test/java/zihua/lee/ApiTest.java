@@ -25,5 +25,6 @@ public class ApiTest {
         System.out.println("aaa111222");
         System.out.println("6666");
         System.out.println("你好");
+        System.out.println("你好");
     }
 }
