@@ -17,12 +17,16 @@ import java.net.URL;
 
 public class WXAccessTokenUtils {
 
-    private static final String APPID = "wx051ffa932ca548e1";
-    private static final String SECRET = "158a74c490dbf4db37f1bf3126b7d74d";
+    private static final String APPID = "wx5a228ff69e28a91f";
+    private static final String SECRET = "0bea03aa1310bac050aae79dd8703928";
     private static final String GRANT_TYPE = "client_credential";
     private static final String URL_TEMPLATE = "https://api.weixin.qq.com/cgi-bin/token?grant_type=%s&appid=%s&secret=%s";
 
     public static String getAccessToken() {
+        return getAccessToken(APPID, SECRET);
+    }
+
+    public static String getAccessToken(String APPID, String SECRET) {
         try {
             String urlString = String.format(URL_TEMPLATE, GRANT_TYPE, APPID, SECRET);
             URL url = new URL(urlString);
@@ -81,3 +85,4 @@ public class WXAccessTokenUtils {
 
 
 }
+
