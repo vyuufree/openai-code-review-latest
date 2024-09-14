@@ -31,7 +31,6 @@ public class OpenAiCodeReview {
                 getEnv("COMMIT_BRANCH"),
                 getEnv("COMMIT_AUTHOR"),
                 getEnv("COMMIT_MESSAGE")
-
         );
 
         /**
