@@ -23,6 +23,26 @@ public class OpenAiCodeReview {
 
     private static final Logger logger = LoggerFactory.getLogger(OpenAiCodeReview.class);
 
+    // 配置配置
+    private String weixin_appid = "wx051ffa932ca548e1";
+    private String weixin_secret = "158a74c490dbf4db37f1bf3126b7d74d";
+    private String weixin_touser = "ouOa96J9wDDbp8IGnJrSgLaW7NuQ";
+    private String weixin_template_id = "gd7bj1MvEVMHhmp7jN6qgR5NGs9SWaKCjnXLlqVKSy0";
+
+    // ChatGLM 配置
+    private String chatglm_apiHost = "https://open.bigmodel.cn/api/paas/v4/chat/completions";
+    private String chatglm_apiKeySecret = "";
+
+    // Github 配置
+    private String github_review_log_uri;
+    private String github_token;
+
+    // 工程配置 - 自动获取
+    private String github_project;
+    private String github_branch;
+    private String github_author;
+
+
     public static void main(String[] args) throws Exception {
         GitCommand gitCommand = new GitCommand(
                 getEnv("CODE_REVIEW_LOG_URI"),
