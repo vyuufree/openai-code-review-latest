@@ -45,8 +45,8 @@ public class OpenAiCodeReview {
 
     public static void main(String[] args) throws Exception {
         GitCommand gitCommand = new GitCommand(
-                getEnv("CODE_REVIEW_LOG_URI"),
-                getEnv("CODE_TOKEN"),
+                getEnv("GITHUB_REVIEW_LOG_URI"),
+                getEnv("GITHUB_TOKEN"),
                 getEnv("COMMIT_PROJECT"),
                 getEnv("COMMIT_BRANCH"),
                 getEnv("COMMIT_AUTHOR"),
@@ -54,7 +54,7 @@ public class OpenAiCodeReview {
         );
 
         /**
-         *
+         * 项目：{{repo_name.DATA}} 分支：{{branch_name.DATA}} 作者：{{commit_author.DATA}} 说明：{{commit_message.DATA}}
          */
         WeiXin weiXin = new WeiXin(
                 getEnv("WEIXIN_APPID"),
@@ -73,15 +73,13 @@ public class OpenAiCodeReview {
         logger.info("openai-code-review done!");
     }
 
-
     private static String getEnv(String key) {
         String value = System.getenv(key);
-
+        System.out.println("value:"+value);
         if (null == value || value.isEmpty()) {
             throw new RuntimeException("value is null");
         }
         return value;
     }
-
 
 }
