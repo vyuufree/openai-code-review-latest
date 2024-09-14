@@ -61,6 +61,7 @@ public class OpenAiCodeReview {
                 getEnv("WEIXIN_SECRET"),
                 getEnv("WEIXIN_TOUSER"),
                 getEnv("WEIXIN_TEMPLATE_ID")
+
         );
 
 
