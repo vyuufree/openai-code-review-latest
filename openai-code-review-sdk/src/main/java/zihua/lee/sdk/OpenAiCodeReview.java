@@ -50,7 +50,6 @@ public class OpenAiCodeReview {
         OpenAiCodeReviewService openAiCodeReviewService = new OpenAiCodeReviewService(gitCommand, openAI, weiXin);
         openAiCodeReviewService.exec();
 
-        System.out.println("message:"+gitCommand.getMessage()+" "+"prject:"+gitCommand.getProject()+gitCommand);
         logger.info("openai-code-review done!");
     }
 
