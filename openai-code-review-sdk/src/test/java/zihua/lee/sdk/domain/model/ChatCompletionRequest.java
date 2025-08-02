@@ -1,13 +1,5 @@
 package zihua.lee.sdk.domain.model;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/11
- * \* Time: 11:01
- * \* Description:
- * \
- */
 
 import java.util.List;
 

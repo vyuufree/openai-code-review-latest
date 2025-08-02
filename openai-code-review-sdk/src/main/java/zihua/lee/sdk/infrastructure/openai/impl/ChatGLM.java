@@ -13,14 +13,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/13
- * \* Time: 18:37
- * \* Description:
- * \
- */
+
 public class ChatGLM implements IOpenAI {
     private final String apiHost;
     private final String apiKeySecret;

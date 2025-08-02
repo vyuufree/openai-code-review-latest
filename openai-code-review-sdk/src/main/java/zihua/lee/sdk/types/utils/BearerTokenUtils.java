@@ -1,13 +1,6 @@
 package zihua.lee.sdk.types.utils;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/11
- * \* Time: 10:31
- * \* Description:
- * \
- */
+
 
 import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;

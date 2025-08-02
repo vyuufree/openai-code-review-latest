@@ -9,19 +9,17 @@ import zihua.lee.sdk.infrastructure.openai.IOpenAI;
 import zihua.lee.sdk.infrastructure.openai.impl.ChatGLM;
 import zihua.lee.sdk.infrastructure.weixin.WeiXin;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/10
- * \* Time: 21:12
- * \* Description:
- * \
- */
 
 
 public class OpenAiCodeReview {
     private static final Logger logger = LoggerFactory.getLogger(OpenAiCodeReview.class);
+    //配置配置
 
+    // ChatGLM 配置
+
+    // Github 配置
+
+    // 工程配置 - 自动获取
     public static void main(String[] args) throws Exception {
         GitCommand gitCommand = new GitCommand(
                 getEnv("GITHUB_REVIEW_LOG_URI"),

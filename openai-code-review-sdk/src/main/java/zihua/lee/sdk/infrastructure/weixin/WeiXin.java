@@ -13,14 +13,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Scanner;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/13
- * \* Time: 18:46
- * \* Description:
- * \
- */
+
 public class WeiXin {
 
     private final Logger logger = LoggerFactory.getLogger(WeiXin.class);

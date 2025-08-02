@@ -17,14 +17,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/10
- * \* Time: 21:14
- * \* Description:
- * \
- */
+
 public class ApiTest {
     public static void main(String[] args) {
         String apiKey = "fcdb7fa42f9fd58ffee8dd943563b5f1.4bbbEac5eUT0FbBC";

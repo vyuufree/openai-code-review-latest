@@ -9,14 +9,7 @@ import org.slf4j.Logger;
 
 import java.io.IOException;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/14
- * \* Time: 8:52
- * \* Description:
- * \
- */
+
 public abstract class AbstractOpenAiCodeReviewService implements IOpenAiCodeReviewService {
 
     private final Logger logger = LoggerFactory.getLogger(AbstractOpenAiCodeReviewService.class);

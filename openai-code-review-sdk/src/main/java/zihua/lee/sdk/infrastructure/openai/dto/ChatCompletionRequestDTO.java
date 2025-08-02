@@ -1,13 +1,5 @@
 package zihua.lee.sdk.infrastructure.openai.dto;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/11
- * \* Time: 11:01
- * \* Description:
- * \
- */
 
 import zihua.lee.sdk.domain.model.Model;
 

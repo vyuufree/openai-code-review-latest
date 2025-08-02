@@ -17,14 +17,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/14
- * \* Time: 9:04
- * \* Description:
- * \
- */
+
 public class OpenAiCodeReviewService extends AbstractOpenAiCodeReviewService {
 
     public OpenAiCodeReviewService(GitCommand gitCommand, IOpenAI openAI, WeiXin weiXin) {

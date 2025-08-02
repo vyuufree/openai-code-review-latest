@@ -1,24 +1,17 @@
 package zihua.lee.sdk.infrastructure.weixin.dto;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/11
- * \* Time: 11:03
- * \* Description:
- * \
- */
+
 import java.util.HashMap;
 import java.util.Map;
 
 public class TemplateMessageDTO {
 
     //发送的对象
-    private String touser ;
+    private String touser ;//未填写
     //模板ID
-    private String template_id ;
+    private String template_id ;//未填写
     //模板信息的详情信息
-    private String url;
+    private String url="https://weixin.qq.com";
     private Map<String, Map<String, String>> data = new HashMap<>();
 
     public TemplateMessageDTO(String touser, String template_id) {

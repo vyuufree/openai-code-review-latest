@@ -11,14 +11,7 @@ import java.io.*;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-/**
- * \* User: 木辛桦
- * \* gitee:https://gitee.com/lzfa7
- * \* Date: 2024/9/13
- * \* Time: 17:49
- * \* Description:
- * \
- */
+
 public class GitCommand {
 
     private final Logger logger = LoggerFactory.getLogger(GitCommand.class);
